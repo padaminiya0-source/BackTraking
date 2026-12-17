@@ -1,0 +1,61 @@
+BACKTRACK NAVIGATION SYSTEM - VIVA QUICK NOTES
+
+Project overview:
+Backtrack Navigation System is a GPS breadcrumb web application. It records the user's travel path as latitude/longitude coordinates with timestamps, saves the journey in a Django database, and helps the user return toward the starting point by displaying the recorded route in reverse.
+
+Technology:
+- Python: main backend programming language
+- Django: web framework, routing, views, data persistence
+- SQLite: stores journey records and route coordinates
+- HTML/CSS: page structure and styling
+- JavaScript: browser GPS geolocation, route recording, distance calculation and map controls
+- Leaflet: interactive map rendering
+- OpenStreetMap: map tiles
+
+How it works:
+1. User opens app and grants browser location permission.
+2. Start Journey begins GPS watchPosition updates.
+3. Browser records latitude, longitude, timestamp points; points very close to each other are filtered.
+4. Distance between consecutive GPS points is calculated with Haversine formula and accumulated.
+5. Stop Journey sends route data to Django save endpoint.
+6. Django saves journey metadata and route JSON in SQLite.
+7. Backtrack reverses recorded points and displays return path; GPS updates show current location and distance from start.
+
+Viva questions:
+Q: What is backtracking in this project?
+A: In this navigation app, backtracking means retracing the previously recorded GPS path in reverse order to return toward the journey's start point. This is route retracing, not the classic recursive backtracking algorithm used in maze solving.
+
+Q: Why Django?
+A: Django provides URL routing, server-side views, database integration and request handling, so we can build the web application quickly and keep the code organized.
+
+Q: What is GPS?
+A: GPS is a satellite-based positioning system used by a device to estimate its geographic location.
+
+Q: What is latitude and longitude?
+A: Latitude measures north/south position and longitude measures east/west position on Earth.
+
+Q: Why SQLite?
+A: It is lightweight, file-based, included with Django defaults, and convenient for a student prototype.
+
+Q: What is Leaflet?
+A: Leaflet is an open-source JavaScript library for interactive web maps.
+
+Q: What is OpenStreetMap?
+A: OpenStreetMap is an open map data project. This demo uses its public tile service for map display.
+
+Q: How do you calculate distance?
+A: The Haversine formula estimates the great-circle distance between two latitude-longitude points. The app sums distances between sequential GPS samples.
+
+Q: What are the limitations?
+A: GPS can drift, geolocation needs user permission, browser GPS is best used while the tab remains open, and map tiles need internet. The prototype does not provide turn-by-turn road instructions or voice navigation.
+
+Q: What is the future scope?
+A: Android app packaging, background tracking, offline maps, better GPS smoothing, compass direction, turn-by-turn guidance, route deviation alerts, voice guidance and secure user accounts.
+
+Run commands (Windows PowerShell):
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+Open: http://127.0.0.1:8000/
